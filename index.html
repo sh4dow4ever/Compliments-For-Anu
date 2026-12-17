@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Forever | For My Love, Anu</title>
+<meta name="description" content="A little flower, with endless love. A special dedication to Anu.">
+
+<!-- Open Graph metadata for social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Forever | For My Love, Anu">
+<meta property="og:description" content="A little flower, with endless love. 🤍">
+<meta property="og:image" content="https://cdn.discordapp.com/attachments/1581932047495204868/1583160883562029318/file_0000000061a08208988952dcf9cd8968.png?ex=6b2560f8&is=6b240f78&hm=bb32d1b4411d6a293a9ad0c387e8dc4ed358c46cb0dcb35045dd525b918c8adf&">
+<meta property="og:image:alt" content="White frangipani flowers — My Forever, For My Love, Anu">
+<meta property="og:site_name" content="My Forever">
+
+<!-- Twitter / X large image preview -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My Forever | For My Love, Anu">
+<meta name="twitter:description" content="A little flower, with endless love. 🤍">
+<meta name="twitter:image" content="https://cdn.discordapp.com/attachments/1581932047495204868/1583160883562029318/file_0000000061a08208988952dcf9cd8968.png?ex=6b2560f8&is=6b240f78&hm=bb32d1b4411d6a293a9ad0c387e8dc4ed358c46cb0dcb35045dd525b918c8adf&">
+<meta name="theme-color" content="#080609">
+
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  h1{position:fixed;top:0;left:0;right:0;margin:0;padding:max(18px,env(safe-area-inset-top)) 18px 0;
+     text-align:center;color:#fff;font:italic 400 clamp(15px,2.6vw,26px)/1.35 Georgia,"Iowan Old Style",serif;
+     letter-spacing:.01em;pointer-events:none;text-shadow:0 0 14px rgba(255,244,230,.5)}
+  #hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;
+        color:rgba(255,255,255,.55);font:13px/1.4 system-ui,sans-serif;pointer-events:none;transition:opacity .6s}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<h1>Hey Anu my little Princess, I coded you a rose that says I love you in 143 languages.</h1>
+<div id="hint">Scroll (or pinch) to zoom into the petals</div>
+<script>
+const LANG = [
+"Te amo","Je t'aime","Ich liebe dich","Ti amo","I love you","Eu te amo","Ik hou van je","Jag älskar dig","Jeg elsker deg","Jeg elsker dig",
+"Minä rakastan sinua","Ég elska þig","Kocham cię","Miluji tě","Ľúbim ťa","Szeretlek","Te iubesc","Я тебя люблю","Я тебе кохаю","Обичам те",
+"Volim te","Ljubim te","Σ' αγαπώ","Seni seviyorum","أحبك","אני אוהב אותך","دوستت دارم","میں تم سے پیار کرتا ہوں","मैं तुमसे प्यार करता हूँ","আমি তোমাকে ভালোবাসি",
+"நான் உன்னை காதலிக்கிறேன்","నేను నిన్ను ప్రేమిస్తున్నాను","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ","എനിക്ക് നിന്നെ ഇഷ്ടമാണ്","મને તમારાથી પ્રેમ છે","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ","මම ඔබට ආදරෙයි","म तिमीलाई माया गर्छु","我爱你","我愛你",
+"愛してる","사랑해","Anh yêu em","ฉันรักเธอ","Aku cinta kamu","Saya cintakan awak","Mahal kita","ខ្ញុំស្រលាញ់អ្នក","ຂ້ອຍຮັກເຈົ້າ","ကျွန်တော် မင်းကို ချစ်တယ်",
+"Би чамд хайртай","Мен сені сүйемін","Men seni sevaman","Мен сени сүйөм","Ман туро дӯст медорам","Seni söýýärin","Ես քեզ սիրում եմ","მიყვარხარ","Mən səni sevirəm","Nakupenda",
+"Ngiyakuthanda","Ndiyakuthanda","Ndinokuda","Mo nífẹ̀ẹ́ rẹ","A hụrụ m gị n'anya","Ina son ka","እወድሻለሁ","Waan ku jecelahay","Ek is lief vir jou","Tiako ianao",
+"Ke a go rata","Nkwagala","Ndagukunda","Dama la bëgg","Me dɔ wo","ኣፍቅረካ","Nalingi yo","Ndimakukonda","Kea o rata","Ik hâld fan dy",
+"Gràdh agam ort","Tá grá agam duit","Rwy'n dy garu di","T'estimo","Maite zaitut","Quérote","Ech hunn dech gär","Mi amas vin","Amo te","Aš tave myliu",
+"Es tevi mīlu","Ma armastan sind","Unë të dua","Inħobbok","Eg elski teg","Kuv hlub koj","Ti tengu caru","Me a'th kar","איך האב דיך ליב","Ana bahebbak",
+"Aloha au iā ʻoe","ʻOku ou ʻofa ʻiate koe","Ou te alofa ia te oe","Aroha ana ahau ki a koe","Munayki","Rohayhu","Nimitztlazohtla","Ayóó áníínísh'ní","Mwen renmen w","Mi stima bo",
+"Mi lavim yu","Aku tresna marang kowe","Abdi bogoh ka anjeun","Gihigugma tika","Ay-ayaten ka","Men seni yaxshi körimen","زه تا سره مینه کوم","Ez ji te hez dikim","مان توسان پيار ڪريان ٿو","Hau hadomi ita",
+"मी तुझ्यावर प्रेम करतो","ମୁଁ ତୁମକୁ ଭଲ ପାଏ","মই তোমাক ভাল পাওঁ","अहं त्वां प्रेम करोमि","Мин сине яратам","T'aimi","Da garout a ran","Te voio ben","Quiérote","Ta graih aym ort",
+"A luve ye","Asavakkit","Si jaaladha","N b'i fè","Kanbghik","I mag di","Au domoni iko","Ua here vau ia oe","Te kero","mi olin e sina",
+"Io te ama","mi prami do","Kaluguran daka"
+];
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const hint = document.getElementById('hint');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, dpr, S, cx, cy;
+
+function resize(){
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const top = Math.max(84, H * 0.11);
+  S = Math.min(W / 340, (H - top - 24) / 630);   // model units -> px
+  cx = W / 2; cy = top + 160 * S;                 // bloom centre
+}
+addEventListener('resize', resize); resize();
+
+/* 200 twinkling stars (stored as screen fractions so they survive resize) */
+const stars = Array.from({length:200}, () => ({
+  x: Math.random(), y: Math.random(), r: Math.random() * 1.2 + .3,
+  ph: Math.random() * 6.28, sp: Math.random() * 2 + .8
+}));
+
+/* Stem: cubic bezier, model units relative to the bloom centre (y down) */
+const P = [[0,120],[34,250],[-42,350],[8,470]];
+function bez(t){
+  const u = 1 - t, a = u*u*u, b = 3*u*u*t, c = 3*u*t*t, d = t*t*t;
+  return [a*P[0][0]+b*P[1][0]+c*P[2][0]+d*P[3][0], a*P[0][1]+b*P[1][1]+c*P[2][1]+d*P[3][1]];
+}
+
+/* 5000 particles: 960 green (stem + 2 leaves), 3000 white petals, 1040 yellow throat */
+const N = 5000, NL = 960, NW = 3000, NY = 1040;
+const X = new Float32Array(N), Y = new Float32Array(N), PH = new Float32Array(N),
+      BA = new Float32Array(N), LI = new Uint8Array(N);
+const petalW = s => 80 * Math.pow(Math.abs(Math.sin(Math.PI * Math.pow(s, 1.6))), .55); // round-tipped, widest ~60% out
+function place(i, k, s, v){                       // one petal point -> bloom coords; curl makes the pinwheel
+  const x = s * 150, y = v * petalW(s), tw = .45 * s;
+  const px = x * Math.cos(tw) - y * Math.sin(tw), py = x * Math.sin(tw) + y * Math.cos(tw);
+  const a = k * 1.2566371, c = Math.cos(a), n = Math.sin(a);
+  X[i] = px * c - py * n; Y[i] = px * n + py * c;
+}
+const leaves = [[.3, 2.75], [.5, .45]];           // [where on stem, direction]
+for (let i = 0; i < N; i++){
+  LI[i] = Math.random() * LANG.length | 0;
+  PH[i] = Math.random() * 6.283;
+  if (i < 450){                                   // stem
+    const [bx, by] = bez(Math.random());
+    X[i] = bx + (Math.random() - .5) * 7; Y[i] = by + (Math.random() - .5) * 4; BA[i] = .75;
+  } else if (i < NL){                             // leaves
+    const [t, d] = leaves[i % 2], [bx, by] = bez(t), u = Math.random();
+    const edge = Math.random() < .3, h = 30 * Math.pow(Math.abs(Math.sin(Math.PI * u)), .8);
+    const lat = (edge ? (Math.random() < .5 ? -1 : 1) : Math.random() * 2 - 1) * h, al = u * 135;
+    X[i] = bx + al * Math.cos(d) - lat * Math.sin(d); Y[i] = by + al * Math.sin(d) + lat * Math.cos(d);
+    BA[i] = edge ? .85 : .45;
+  } else if (i < NL + NW){                        // white petals
+    const s = .06 + .94 * Math.pow(Math.random(), .85), edge = Math.random() < .35;
+    const v = edge ? (Math.random() < .5 ? -1 : 1) * (1 - Math.random() * .04) : Math.random() * 2 - 1;
+    place(i, (i - NL) % 5, s, v);
+    BA[i] = edge ? 1 : .6 + .3 * (1 - s);
+  } else {                                        // yellow streak fading out along each petal
+    const s = .06 + .5 * Math.pow(Math.random(), 1.2), u = (s - .06) / .5;
+    place(i, (i - NL - NW) % 5, s, (Math.random() * 2 - 1) * (.75 * (1 - u) + .12));
+    BA[i] = .35 + .6 * (1 - u);
+  }
+}
+
+/* zoom */
+let zoom = 1, target = 1;
+const clampZ = z => Math.min(20, Math.max(1, z));
+addEventListener('wheel', e => { e.preventDefault(); target = clampZ(target * Math.exp(-e.deltaY * .0018)); }, {passive:false});
+let pinch = 0;
+const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+cv.addEventListener('touchstart', e => { if (e.touches.length === 2) pinch = dist(e.touches); }, {passive:true});
+cv.addEventListener('touchmove', e => {
+  if (e.touches.length === 2){ const d = dist(e.touches); if (pinch) target = clampZ(target * d / pinch); pinch = d; }
+}, {passive:true});
+cv.addEventListener('touchend', () => pinch = 0);
+
+function frame(ms){
+  const t = ms / 1000;
+  zoom += (target - zoom) * .12;
+  hint.style.opacity = zoom > 1.4 ? 0 : 1;
+
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+
+  for (const s of stars){
+    ctx.globalAlpha = .25 + .75 * (.5 + .5 * Math.sin(t * s.sp + s.ph));
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 6.283); ctx.fill();
+  }
+
+  ctx.globalCompositeOperation = 'source-over';
+  const k = S * zoom;
+
+  /* soft white glow behind the bloom */
+  const gr = 210 * k, g = ctx.createRadialGradient(cx, cy, 0, cx, cy, gr);
+  const ga = .16 + .05 * Math.sin(t * 1.6);
+  g.addColorStop(0, `rgba(255,244,230,${ga})`); g.addColorStop(1, 'rgba(255,244,230,0)');
+  ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  /* type shrinks (in model units) as you zoom, so text separates and becomes readable */
+  const fu = 3.4 / (1 + .22 * (zoom - 1)), fs = fu * k, asText = fs >= 4.5;
+  const dot = Math.max(1.3, fs * .4);
+  ctx.font = fs + 'px ui-sans-serif, system-ui, "Noto Sans", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+  const ang = t * (reduce ? .03 : .16), ca = Math.cos(ang), sa = Math.sin(ang);
+  const COL = ['#2aff88', '#ffffff', '#ffd24d']; let cc = -1;
+  for (let i = 0; i < N; i++){
+    const isPetal = i >= NL;
+    let rx = X[i], ry = Y[i];
+    if (isPetal){ const x = rx; rx = x * ca - ry * sa; ry = x * sa + ry * ca; }
+    const sx = cx + rx * k, sy = cy + ry * k;
+    if (sx < -80 || sx > W + 80 || sy < -30 || sy > H + 30) continue;
+    const c = i < NL ? 0 : i < NL + NW ? 1 : 2;
+    if (c !== cc){ cc = c; ctx.fillStyle = COL[c]; }
+    ctx.globalAlpha = BA[i] * (.5 + .5 * Math.sin(t * 2.4 + PH[i] + (rx + ry) * .035));
+    if (asText) ctx.fillText(LANG[LI[i]], sx, sy);
+    else ctx.fillRect(sx - dot / 2, sy - dot / 2, dot, dot);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
